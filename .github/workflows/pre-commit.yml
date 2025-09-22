@@ -25,14 +25,18 @@ jobs:
         with:
           python-version: 3.11
 
-      # Install dependencies
+      # Install pre-commit
+      - name: Install pre-commit
+        run: |
+          pip install pre-commit
+
+      # Install other dependencies
       - name: Install dependencies
         run: |
           python -m venv venv
           . venv/bin/activate
           pip install --upgrade pip
           pip install -r requirements.txt
-          pre-commit install --install-hooks
 
       # Fetch the main branch to ensure it's available for comparison
       - name: Fetch main branch
